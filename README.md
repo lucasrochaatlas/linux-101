@@ -86,6 +86,77 @@ All exercises use a local lab environment with no external dependencies. See the
 3. Verify the setup by running `./lab/verify-setup.sh`
 4. Start with [Lesson 1](./lessons/lesson-01-linux-fundamentals.md) and work through in order
 
+## Recommended Tools
+
+These tools are not strictly required for the course, but they dramatically improve day-to-day productivity on any Linux system. Install them as you progress through the lessons.
+
+### Terminal & Shell
+| Tool | Install | What it does |
+|------|---------|-------------|
+| [**fzf**](https://github.com/junegunn/fzf) | `sudo apt install fzf` | Fuzzy finder for files, history (`Ctrl+R`), and any list |
+| [**zsh**](https://www.zsh.org/) + [Oh My Zsh](https://ohmyz.sh/) | `sudo apt install zsh` | Feature-rich shell with themes, plugins, and autocompletion |
+| [**tmux**](https://github.com/tmux/tmux) | `sudo apt install tmux` | Terminal multiplexer — split panes, sessions, detach/reattach |
+| [**bat**](https://github.com/sharkdp/bat) | `sudo apt install bat` | `cat` replacement with syntax highlighting and line numbers |
+| [**eza**](https://github.com/eza-community/eza) | see GitHub releases | Modern `ls` replacement with colors, icons, and git status |
+| [**fd**](https://github.com/sharkdp/fd) | `sudo apt install fd-find` | Fast, user-friendly alternative to `find` |
+| [**ripgrep (rg)**](https://github.com/BurntSushi/ripgrep) | `sudo apt install ripgrep` | Extremely fast recursive `grep` replacement |
+
+### System Monitoring
+| Tool | Install | What it does |
+|------|---------|-------------|
+| [**htop**](https://htop.dev/) | `sudo apt install htop` | Interactive process viewer (better `top`) |
+| [**btop**](https://github.com/aristocratos/btop) | `sudo apt install btop` | Beautiful resource monitor (CPU, mem, disk, net) |
+| [**ncdu**](https://dev.yorhel.nl/ncdu) | `sudo apt install ncdu` | Interactive disk usage analyzer (better `du`) |
+| [**iotop**](https://github.com/Tomas-M/iotop) | `sudo apt install iotop` | Live disk I/O monitor per process |
+| [**glances**](https://nicolargo.github.io/glances/) | `pip install glances` | Cross-platform system monitor with web UI option |
+
+### Networking
+| Tool | Install | What it does |
+|------|---------|-------------|
+| [**httpie**](https://httpie.io/) | `sudo apt install httpie` | User-friendly `curl` alternative for API testing |
+| [**mtr**](https://www.bitwizard.nl/mtr/) | `sudo apt install mtr` | Combines `ping` + `traceroute` in real-time |
+| [**nmap**](https://nmap.org/) | `sudo apt install nmap` | Network scanner and port discovery |
+| [**dog**](https://github.com/ogham/dog) | see GitHub releases | Colorful `dig` alternative with clean output |
+
+### File & Text
+| Tool | Install | What it does |
+|------|---------|-------------|
+| [**jq**](https://jqlang.github.io/jq/) | `sudo apt install jq` | JSON processor — query and transform JSON from the CLI |
+| [**yq**](https://github.com/mikefarah/yq) | see GitHub releases | Like `jq` but for YAML (and JSON, XML, TOML) |
+| [**delta**](https://github.com/dandavison/delta) | see GitHub releases | Syntax-highlighting pager for `git diff` |
+
+### Development & DevOps
+| Tool | Install | What it does |
+|------|---------|-------------|
+| [**lazygit**](https://github.com/jesseduffield/lazygit) | see GitHub releases | Terminal UI for git — stage, commit, branch visually |
+| [**lazydocker**](https://github.com/jesseduffield/lazydocker) | see GitHub releases | Terminal UI for Docker — inspect containers, logs, stats |
+| [**direnv**](https://direnv.net/) | `sudo apt install direnv` | Auto-load `.env` variables when entering a directory |
+| [**tldr**](https://tldr.sh/) | `sudo apt install tldr` | Simplified man pages with practical examples |
+| [**asdf**](https://asdf-vm.com/) | see docs | Version manager for any language/runtime (Node, Python, Go…) |
+
+### Quick Install (Ubuntu/Debian)
+
+```bash
+# Core productivity tools
+sudo apt update && sudo apt install -y \
+  fzf tmux bat fd-find ripgrep htop btop ncdu iotop \
+  httpie mtr nmap jq tldr
+
+# bat may be installed as 'batcat' on Ubuntu — create alias
+echo "alias bat='batcat'" >> ~/.bashrc
+
+# fd may be installed as 'fdfind' — create alias
+echo "alias fd='fdfind'" >> ~/.bashrc
+
+source ~/.bashrc
+```
+
+> **Tip:** After installing `fzf`, add shell integration to your `.bashrc` for fuzzy history search (`Ctrl+R`) and fuzzy `cd` (`Alt+C`):
+> ```bash
+> echo '[ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash' >> ~/.bashrc
+> source ~/.bashrc
+> ```
+
 ## Additional Resources
 
 - [Best Practices Guide](./resources/best-practices.md)
