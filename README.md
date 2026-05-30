@@ -4,7 +4,7 @@ A practical course for developers and DevOps engineers to master essential Linux
 
 ## Prerequisites
 - Basic familiarity with a command-line interface
-- Any Linux distribution (Ubuntu, Debian, Fedora, Arch, etc.) or macOS with a terminal, or Windows with WSL2
+- Any Linux distribution (Ubuntu, Debian, Fedora, Arch, etc.) with a terminal, or Windows with WSL2, or a Docker container with a Linux distribution
 - A text editor (nano, vim, VS Code with remote SSH, etc.)
 
 ## Course Overview
@@ -78,6 +78,45 @@ By the end of the course you will be comfortable navigating any Linux system, wr
 ## Lab Environment
 
 All exercises use a local lab environment with no external dependencies. See the [Lab Setup Guide](./lab/README.md) for instructions on generating sample data and verifying your setup.
+
+## Docker Container Option
+
+If you are not using a native Linux machine, you can run this course inside a Linux container.
+
+1. Install Docker Engine or Docker Desktop
+2. From the repository root, start an Ubuntu container with this project mounted:
+
+```bash
+docker run --rm -it \
+  --name linux-101-lab \
+  -v "$(pwd)":/workspace \
+  -w /workspace \
+  ubuntu:24.04 bash
+```
+
+3. Inside the container, install basic tools and run the lab setup:
+
+```bash
+apt update
+apt install -y bash coreutils findutils grep sed gawk tar gzip bzip2 xz-utils procps iproute2 iputils-ping curl wget less nano
+chmod +x ./lab/setup.sh ./lab/verify-setup.sh
+./lab/setup.sh
+./lab/verify-setup.sh
+```
+
+4. Start the lessons from inside the container shell.
+
+To open a shell again in a running container:
+
+```bash
+docker exec -it linux-101-lab bash
+```
+
+To stop and remove the container when you are done:
+
+```bash
+exit
+```
 
 ## Getting Started
 
